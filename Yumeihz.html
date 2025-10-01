@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A Note for You</title>
+  <style>
+    :root{
+      --bg:#faf7ff;
+      --card:#ffffff;
+      --accent:#8e44ad; /* purple */
+      --accent2:#a262d2;
+      --muted:#5b5566;
+      --radius:16px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#f3eaff);
+      color:#2b2236;
+      line-height:1.65;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .card{
+      width:100%;
+      max-width:880px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 18px 40px rgba(142,68,173,0.12);
+      padding:36px;
+      border: 1px solid rgba(142,68,173,0.15);
+    }
+    header{display:flex; gap:16px; align-items:center}
+    .badge{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:22px;
+      box-shadow:0 8px 20px rgba(142,68,173,0.25);
+    }
+    h1{margin:0;font-size:24px}
+    .subtitle{color:var(--muted); margin-top:6px; font-size:14px}
+    .message{margin-top:22px; padding:20px; background:linear-gradient(180deg, rgba(142,68,173,0.05), rgba(142,68,173,0.02)); border-radius:12px; border:1px solid rgba(142,68,173,0.08)}
+    .message p{margin:14px 0; font-size:15.5px}
+    .btn{padding:12px 18px; border-radius:12px; font-weight:700; border:0; cursor:pointer; margin-top:20px}
+    .btn-primary{background:var(--accent); color:white; font-size:16px; box-shadow:0 4px 12px rgba(142,68,173,0.2);}
+    #surpriseText{margin-top:20px;font-size:20px;font-weight:bold;text-align:center;color:var(--accent);display:none;}
+    .heart{
+      position:fixed;
+      font-size:24px;
+      color:var(--accent);
+      animation: floatUp 3s ease forwards;
+      pointer-events:none;
+    }
+    @keyframes floatUp {
+      0%{transform:translateY(0) scale(1); opacity:1;}
+      100%{transform:translateY(-200px) scale(1.8); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <article class="card" role="main">
+    <header>
+      <div class="badge">^-^</div></div>
+      <div>
+        <h1>A Note for You</h1>
+        <div class="subtitle">A quiet promise: I’m here for you, always.</div>
+      </div>
+    </header>
+
+
+ <section class="message" id="message">
+      <p>I want to tell you something plain and true: I will be here for you. I don't say this because I expect anything back. I don't say it to change you or to make you do something. I say it because your well-being matters to me, and I want you to know there's one person who chooses to stand with you quietly, steadily, and with care.</p>
+
+      <p>There will be bright days full of easy laughter and small victories. There will also be days that drag, days that hurt, and days that feel confusing. On every single kind of day, the loud ones and the quiet ones, I want you to remember you are not alone. I will stay near in ways that feel right for you: with words when you want them, with silence when you need space, and with simple company when that helps.</p>
+
+      <p>You don't have to explain yourself or make things neat for me. You don't need to hide the parts you think are messy. Be tired. Be joyful. Be angry. Be whatever you are. I will meet you there without judgment. I am not keeping score, and I am not weighing favors. This is not a contract. It is a choice I make because I care about you.</p>
+
+      <p>When things are hard, I won't rush to fix everything or offer quick fixes. I will listen. I will sit with you. I will help carry what I can carry. If you want to talk, I will listen with patience. If you want to be alone, I will respect that and still keep you in my thoughts. My support looks different depending on what you need, sometimes it will be a message, sometimes a small act, sometimes a quiet presence.</p>
+
+      <p>If you want to laugh until your sides hurt, I'll laugh with you. If you need someone to celebrate your wins, even the small ones, I'll be cheering. If you need a hand during a hard moment, I'll offer it. I will celebrate your courage and be gentle on the days you feel less brave. I will remind you of your strengths if you forget them, and I will trust you when you choose your own path.</p>
+
+      <p>There is no pressure to return this in any particular way. You don’t owe explanations, gifts, or declarations. My love and my support are not conditional on a promise or a reply. They are not an obligation for you to carry. They are something I give freely because I want to — because seeing you safe, seen, and cared for matters to me.</p>
+
+      <p>Time will change many things, and paths might bend the way they do. Whatever happens, know this: I will not erase the care I hold for you. Whether we walk close together for a while or keep a calm distance, the intention is the same, to be someone you can rely on when you need it. If you ever wonder where to turn, remember this little truth: there's someone who believes in your worth, who notices the small details, and who will quietly show up.</p>
+
+      <p>Thank you for being who you are. Thank you for the moments you share and even for the moments you keep to yourself. I won't ask you to change for me. I will simply keep being present, kind, and real, with no hidden expectations. I care for you, and I will be here.</p>
+
+      <p style="margin-top:8px; font-weight:700;">Always</p>
+      <p style="margin:0 0 2px 0; color:var(--muted); font-size:14px;">— Daro</p>
+    </section>
+    <button class="btn btn-primary" onclick="showSurprise()">Click nyo pu</button>
+    <div id="surpriseText">I love you bro 😝</div>
+  </article>
+
+  <script>
+    function showSurprise(){
+      const text = document.getElementById('surpriseText');
+      text.style.display = 'block';
+
+      // generate hearts
+      for(let i=0;i<15;i++){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '💜';
+        document.body.appendChild(heart);
+
+        // random start position
+        heart.style.left = Math.random()*100 + 'vw';
+        heart.style.top = (50 + Math.random()*50) + 'vh';
+        heart.style.fontSize = (20+Math.random()*20)+'px';
+
+        setTimeout(()=>{heart.remove();},3000);
+      }
+    }
+  </script>
+</body>
+</html>
